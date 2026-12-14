@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <!-- ======================================================================
+       PHẦN CÓ THỂ CHỈNH SỬA NHANH TRONG HTML
+       - Muốn đổi tên cây thông, lời thư, chữ ký, ảnh rơi, nhạc nền MP3:
+         Hãy mở file script.js (ngay phần CONFIG ở đầu file).
+       - Muốn đổi font chữ và màu sắc giao diện:
+         Hãy mở file style.css (ngay phần :root ở đầu file).
+       ====================================================================== -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Merry Christmas • Thiệp Giáng sinh</title>
+  <!-- Font chữ mềm mại hỗ trợ đầy đủ tiếng Việt (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Dancing+Script:wght@600;700&family=Mali:ital,wght@0,400;0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Nhạc nền MP3 (cấu hình đường dẫn tại CONFIG.nhacNen trong script.js) -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Nền cảnh mùa đông, ánh sáng, sao/bokeh và tuyết rơi -->
+  <div id="scene"></div>
+  <div id="skyDecor" aria-hidden="true"></div>
+  <div id="light"></div>
+  <canvas id="snow"></canvas>
+
+  <main>
+    <h1 id="mainTitle">Merry Christmas</h1>
+
+    <!-- Cây thông Noel tạo từ tên (phong cách lung linh đa tầng) -->
+    <svg id="pine" viewBox="-225 0 450 500" role="img">
+      <defs>
+        <linearGradient id="gold" x2="0" y2="1">
+          <stop stop-color="#fffef2"/>
+          <stop offset="0.55" stop-color="#ffd55c"/>
+          <stop offset="1" stop-color="#f59e0b"/>
+        </linearGradient>
+        <radialGradient id="treeHalo" cx="50%" cy="55%" r="55%">
+          <stop offset="0%" stop-color="var(--tone)" stop-opacity="0.34"/>
+          <stop offset="55%" stop-color="#ffcf70" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="var(--tone)" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="starAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#ffbe3b" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#ffbe3b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse id="pineHalo" cx="0" cy="265" rx="195" ry="225" fill="url(#treeHalo)"/>
+      <circle id="starGlow" cx="0" cy="34" r="56" fill="url(#starAura)"/>
+      <g id="outline">
+        <path class="edge" pathLength="1" style="animation-delay:1.6s;animation-duration:.3s" d="M-212 443 Q0 454 212 443"/>
+        <path class="edge" style="animation-delay:1.75s;animation-duration:.3s" pathLength="1" d="M-8 455V486H8V455"/>
+      </g>
+      <g id="garlands"></g>
+      <g id="words"></g>
+      <g id="ornaments"></g>
+      <g id="bulbs" fill="#fff2ba"></g>
+      <g id="sparkles"></g>
+      <path id="star" fill="url(#gold)" stroke="#fff9de" stroke-width="1.4" d="M0 0L8 23L33 24L13 39L20 63L0 49L-20 63L-13 39L-33 24L-8 23Z"/>
+    </svg>
+
+    <!-- Chân cây thông: người tuyết, tuần lộc, hộp quà, ông già Noel và nút Mở thiệp -->
+    <div id="base">
+      <svg id="village" viewBox="0 0 640 108" aria-hidden="true">
+        <defs>
+          <linearGradient id="silk">
+            <stop stop-color="#ad601a"/>
+            <stop offset=".46" stop-color="#fff3a8"/>
+            <stop offset="1" stop-color="#c48126"/>
+          </linearGradient>
+          <linearGradient id="ruby" x2=".3" y2="1">
+            <stop stop-color="#ff5747"/>
+            <stop offset="1" stop-color="#980d1d"/>
+          </linearGradient>
+          <linearGradient id="deerCoat" x2="0" y2="1">
+            <stop stop-color="#b86b35"/>
+            <stop offset="1" stop-color="#6e3614"/>
+          </linearGradient>
+          <radialGradient id="ice">
+            <stop stop-color="white"/>
+            <stop offset="1" stop-color="#d5e5ec"/>
+          </radialGradient>
+          <g id="box" stroke="#ffedbe" stroke-width="1.2">
+            <rect x="2" y="17" width="48" height="39" rx="3"/>
+            <path fill="#33000a33" stroke="none" d="M3 27H50V34L3 29Z"/>
+            <rect y="16" width="52" height="11" rx="2"/>
+            <path fill="url(#silk)" d="M21 16H31V56H21ZM26 16C-9 12 14 -14 26 16C37 -14 61 12 26 16ZM26 16Q9 -3 13 9Q14 13 26 16M26 16Q44 -3 39 9Q38 13 26 16" fill-rule="evenodd"/>
+            <path fill="#fff5c5" stroke="none" d="M12 33l2 5 4 2-4 1-2 5-1-5-5-1 5-2ZM40 40l1 4 4 1-4 2-1 4-1-4-4-2 4-1Z"/>
+          </g>
+          <g id="stack">
+            <use href="#box" fill="#125343" transform="translate(0 38) rotate(5)"/>
+            <use href="#box" fill="url(#ruby)" transform="translate(12 2) scale(.82) rotate(-5)"/>
+          </g>
+        </defs>
+
+        <!-- Gò tuyết nền chân thiệp -->
+        <ellipse cx="320" cy="98" rx="310" ry="11" fill="#e6f5ff" opacity="0.22"/>
+
+        <!-- Người tuyết -->
+        <g transform="translate(8,4)">
+          <path d="M20 69L1 51M58 68L79 46" stroke="#60311a" stroke-width="4" stroke-linecap="round"/>
+          <g fill="url(#ice)" stroke="white" stroke-width="2">
+            <circle cx="39" cy="72" r="27"/>
+            <circle cx="39" cy="37" r="21"/>
+          </g>
+          <path d="M18 52Q39 61 60 50M29 57L24 78" stroke="url(#ruby)" stroke-width="10" stroke-linecap="round"/>
+          <g transform="rotate(-9 39 25)" fill="#24212d" stroke="#ffe8ab">
+            <rect x="21" y="1" width="36" height="25" rx="4"/>
+            <path fill="#db2327" d="M21 15H57V24H21Z"/>
+            <rect x="11" y="22" width="55" height="6" rx="3"/>
+          </g>
+          <g fill="#30232a">
+            <circle cx="32" cy="35" r="2.4"/>
+            <circle cx="46" cy="35" r="2.4"/>
+            <circle cx="40" cy="70" r="3"/>
+            <circle cx="40" cy="83" r="3"/>
+          </g>
+          <path d="M37 37L54 40L37 42Z" fill="#f98612"/>
+          <path d="M32 44Q38 50 46 44" fill="none" stroke="#432" stroke-width="2"/>
+        </g>
+
+        <!-- Tuần lộc mũi đỏ đứng cạnh quà -->
+        <g id="reindeer" transform="translate(86,22)" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M56 12L62 2M60 6L66 5M58 9L54 4M65 14L72 5M68 9L74 10" stroke="#ffd478" stroke-width="2.4" fill="none"/>
+          <path d="M22 57V78M30 57V78M47 56V78M54 55V78" stroke="#5c2b10" stroke-width="4.5"/>
+          <circle cx="22" cy="79" r="2.5" fill="#2b1810"/>
+          <circle cx="30" cy="79" r="2.5" fill="#2b1810"/>
+          <circle cx="47" cy="79" r="2.5" fill="#2b1810"/>
+          <circle cx="54" cy="79" r="2.5" fill="#2b1810"/>
+          <ellipse cx="38" cy="46" rx="21" ry="13" fill="url(#deerCoat)" stroke="#ffdca3" stroke-width="1.2"/>
+          <ellipse cx="40" cy="48" rx="11" ry="6.5" fill="#f5d5b0" opacity="0.65"/>
+          <path d="M49 41L60 22L68 26L58 46Z" fill="url(#deerCoat)"/>
+          <path d="M17 42Q9 39 11 47Q14 48 18 46" fill="#7c3e18"/>
+          <ellipse cx="64" cy="21" rx="11" ry="8.5" transform="rotate(-12 64 21)" fill="url(#deerCoat)" stroke="#ffdca3" stroke-width="1.1"/>
+          <ellipse cx="56" cy="14" rx="5.5" ry="2.6" transform="rotate(-28 56 14)" fill="#8d491d"/>
+          <path d="M50 32Q60 36 68 31" stroke="#e02432" stroke-width="5.5" fill="none"/>
+          <path d="M55 34L53 45" stroke="#e02432" stroke-width="4.5"/>
+          <circle cx="65" cy="19" r="1.8" fill="#1e120e"/>
+          <circle cx="65.6" cy="18.4" r="0.6" fill="white"/>
+          <circle cx="74" cy="22" r="3.6" fill="#ff2e3b" stroke="#ffd8de" stroke-width="0.9"/>
+          <circle cx="75" cy="20.8" r="1.1" fill="#fff"/>
+        </g>
+
+        <use href="#stack" x="166"/>
+        <use href="#box" transform="translate(222 54) scale(.9)" fill="url(#ruby)"/>
+        <use href="#stack" x="458"/>
+        <use href="#box" transform="translate(402 46) scale(1.02)" fill="#aa1624"/>
+
+        <!-- Ông già Noel -->
+        <g transform="translate(534,4)" stroke-linejoin="round">
+          <path d="M26 94H40M56 94H70" stroke="#231b22" stroke-width="12" stroke-linecap="round"/>
+          <path d="M25 56Q-1 75 13 78L25 70L21 89H76L71 65Q92 62 89 40L78 40L64 53Z" fill="url(#ruby)" stroke="#fff5de" stroke-width="3"/>
+          <circle cx="85" cy="36" r="8" fill="#ad0e24" stroke="#fff"/>
+          <path stroke="#362431" stroke-width="7" d="M24 77H73"/>
+          <rect x="42" y="73" width="12" height="8" stroke="gold" fill="none" stroke-width="3"/>
+          <circle cx="47" cy="40" r="27" fill="url(#ice)"/>
+          <ellipse cx="47" cy="36" rx="21" ry="15" fill="#ffc398"/>
+          <path fill="url(#ruby)" stroke="#ffebdd" stroke-width="2" d="M70 27Q55 -21 9 28Q25 18 24 31Z"/>
+          <path d="M23 29Q45 21 70 28" stroke="white" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="10" cy="29" r="8" fill="white"/>
+          <circle cx="39" cy="36" r="2"/>
+          <circle cx="55" cy="36" r="2"/>
+          <circle cx="47" cy="48" r="5" fill="#9b2322"/>
+          <path d="M28 46Q44 34 47 42Q52 34 65 46Q56 52 47 46Q38 52 28 46" fill="white"/>
+          <ellipse cx="47" cy="41" rx="5" ry="4" fill="#f98c72"/>
+        </g>
+
+        <use id="middleGift" href="#box" fill="#c4262a" transform="translate(292 16) scale(1.48)"/>
+      </svg>
+
+      <button id="open" disabled>
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="3"/>
+          <path d="M3 6L12 13L21 6"/>
+        </svg>
+        <span id="openLabel">Mở thiệp</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Khu vực hiển thị mưa ảnh và lời chúc (hỗ trợ xoay 360° và phóng to/thu nhỏ) -->
+  <div id="rain" role="group" aria-label="Ảnh và lời chúc Giáng sinh">
+    <div id="rainStage"></div>
+    <div id="rainOverlay" hidden></div>
+  </div>
+
+  <!-- Dải lời chúc căn giữa hiện ra ngay khi ấn Mở quà hoặc bấm hộp quà -->
+  <section id="giftWishes" aria-label="Lời chúc khi mở quà" hidden>
+    <button id="closeWishes" type="button" aria-label="Thu gọn lời chúc">×</button>
+    <div id="giftWishesList"></div>
+  </section>
+
+  <!-- Hộp thoại bức thư Giáng sinh -->
+  <dialog id="mail" aria-labelledby="hello">
+    <button id="close" aria-label="Đóng thư">×</button>
+    <div class="paper">
+      <h2 id="hello">Merry Christmas</h2>
+      <p id="letter"></p>
+      <p id="signature"></p>
+      <footer>
+        <button id="gift">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 8H22V12H2ZM4 12V21H20V12M12 8V21M12 8C1 8 6 -4 12 8C18 -4 23 8 12 8Z"/>
+          </svg>
+          <span id="giftLabel">Mở quà</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
